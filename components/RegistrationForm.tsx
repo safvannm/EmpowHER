@@ -9,6 +9,18 @@ interface GroupMember {
   department: string;
 }
 
+const departments = [
+  "CSE",
+  "ECE",
+  "Mathematics",
+  "Physics",
+  "Social Work",
+  "Biology",
+  "Chemistry",
+  "English",
+  "Economics"
+];
+
 const RegistrationForm: React.FC = () => {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -168,38 +180,6 @@ const RegistrationForm: React.FC = () => {
             Select your events and fill in your details. Your registration is instantly saved to your device.
           </p>
         </div>
-        
-        <div className="bg-slate-900 text-white p-6 rounded-3xl space-y-4 sticky top-24 border border-white/10">
-          <h3 className="font-bold flex items-center gap-2">
-            <span className="text-xl">✨</span> AI Theme Assistant
-          </h3>
-          <p className="text-xs text-slate-400">
-            Tell us your vibe (e.g. "Space", "Classic") and we'll suggest themes for your performance!
-          </p>
-          <div className="space-y-3">
-            <input 
-              type="text" 
-              name="aiPrompt"
-              placeholder="Vibe or focus area..."
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:ring-2 ring-pink-500 placeholder-slate-500 outline-none"
-              value={formData.aiPrompt}
-              onChange={handleInputChange}
-            />
-            <button 
-              type="button"
-              disabled={isGenerating}
-              onClick={handleGetAIIdea}
-              className="w-full py-3 bg-pink-600 hover:bg-pink-700 rounded-xl text-sm font-bold transition-all disabled:opacity-50"
-            >
-              {isGenerating ? 'Generating...' : 'Get Inspiration'}
-            </button>
-            {aiResponse && (
-              <div className="p-4 bg-white/5 rounded-xl text-xs leading-relaxed animate-in fade-in italic text-pink-200">
-                {aiResponse}
-              </div>
-            )}
-          </div>
-        </div>
       </div>
 
       <div className="md:col-span-3 bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100">
@@ -228,20 +208,33 @@ const RegistrationForm: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">Phone</label>
-                <input required type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="+91 00000 00000" />
+                <input required pattern="\d{10}" type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="00000 00000" />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">Department</label>
-                <select required name="department" value={formData.department} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none">
+              <div className="space-y-2"> 
+                <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                  Department
+                </label>
+                <select
+                  required
+                  name="department"
+                  value={formData.department}
+                  onChange={handleInputChange}
+                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none"
+                >
                   <option value="">Select Dept</option>
-                  <option value="CSE">Computer Science</option>
-                  <option value="ECE">Electronics</option>
-                  <option value="Mathematics">Mathematics</option>
-                  <option value="Physics">Physics</option>
-                  <option value="Social Work">Social Work</option>
+                  {departments.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept === "CSE"
+                        ? "Computer Science"
+                        : dept === "ECE"
+                        ? "Electronics"
+                        : dept
+                      }
+                    </option>
+                  ))}
                 </select>
               </div>
               <div className="space-y-2">

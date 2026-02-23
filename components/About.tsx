@@ -17,7 +17,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
           <span className="italic text-pink-600">EmpowHER 2026</span>
         </h1>
         <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
-          Join us at Central University of Tamilnadu as we honor the spirit, resilience, 
+          Join us at Central University of Tamil Nadu as we honor the spirit, resilience, 
           and creativity of women on this International Women's Day.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

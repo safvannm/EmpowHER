@@ -39,16 +39,6 @@ const Contact: React.FC = () => {
               </div>
             </div>
           </div>
-
-          <div className="bg-slate-900 p-8 rounded-3xl text-white">
-            <h3 className="text-xl font-bold mb-4">Helpful Links</h3>
-            <ul className="space-y-3 text-slate-400 text-sm">
-              <li className="hover:text-pink-400 cursor-pointer transition-colors">Frequently Asked Questions</li>
-              <li className="hover:text-pink-400 cursor-pointer transition-colors">Volunteering Opportunities</li>
-              <li className="hover:text-pink-400 cursor-pointer transition-colors">Previous Year's Winners</li>
-              <li className="hover:text-pink-400 cursor-pointer transition-colors">Code of Conduct</li>
-            </ul>
-          </div>
         </div>
 
         <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100">

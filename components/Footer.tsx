@@ -12,7 +12,6 @@ const Footer: React.FC = () => {
         </div>
         
         <div className="flex gap-6 text-slate-400 text-sm">
-          <a href="#" className="hover:text-pink-600">Privacy Policy</a>
           <a href="#" className="hover:text-pink-600">Event Guidelines</a>
           <a href="#" className="hover:text-pink-600">Grievance Redressal</a>
         </div>

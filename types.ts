@@ -16,7 +16,7 @@ export interface CompetitionEvent {
   rules: string[];
   venue: string;
   time: string;
-  coordinator: string;
+  date: string;
 }
 
 export interface RegistrationFormData {

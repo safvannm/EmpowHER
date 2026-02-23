@@ -85,8 +85,8 @@ const EventsList: React.FC<EventsListProps> = ({ onNavigate }) => {
                     <p className="text-slate-800">{selectedEvent.time}</p>
                   </div>
                   <div className="bg-pink-50 p-4 rounded-xl">
-                    <p className="text-xs font-bold text-pink-700 uppercase mb-1">Coordinator</p>
-                    <p className="text-slate-800">{selectedEvent.coordinator}</p>
+                    <p className="text-xs font-bold text-pink-700 uppercase mb-1">Date</p>
+                    <p className="text-slate-800">{selectedEvent.date}</p>
                   </div>
                 </div>
                 <div>

@@ -115,23 +115,10 @@ export const EVENTS_DATA: CompetitionEvent[] = [
       'Any style (beads, metal, thread, clay) allowed.'
     ]
   },
-  {
-    id: 'solo-dance',
-    title: 'Solo Dance',
-    description: 'Express your individuality through movement. Classical, Contemporary, or Folk.',
-    icon: '💃',
-    venue: 'MP Hall',
-    time: '07:00 PM - 09:00 PM',
-    date: '08/03/2026',
-    rules: [
-      'Max 4 minutes for performance.',
-      'Songs must be submitted 24 hours in advance.',
-      'Classical, Contemporary, or Folk styles allowed.'
-    ]
-  },
+
   {
     id: 'group-dance',
-    title: 'Dance Competition ( Solo/Group  )',
+    title: 'Dance (Solo/Group)',
     description: 'Unity in motion. Powerful group performances celebrating womanhood.',
     icon: '👯‍♀️',
     venue: 'MP Hall',
@@ -165,9 +152,9 @@ export const EVENTS_DATA: CompetitionEvent[] = [
 ];
 
 export const COLLEGE_INFO = {
-  name: "Central University of Tamilnadu",
+  name: "Central University of Tamil Nadu",
   eventDate: "March 8, 2026",
-  location: "Media Theatre, Abijith Banerjee Block",
+  location: "Abijith Banerjee Block",
   email: "csoffice@cutn.ac.in",
   phone: "+91-99999-55555"
 };
