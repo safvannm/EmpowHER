@@ -41,12 +41,12 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
         {[
           {
             title: "9 Competitions",
-            desc: "From culinary arts to intellectual debates, find your stage.",
+            desc: "Wherever your passion lies — culinary or intellectual — this is your stage.",
             icon: "🏆"
           },
           {
             title: "March 8, 2026",
-            desc: "A full day of celebration, workshops, and recognition.",
+            desc: "A full day of celebration, skills and recognition.",
             icon: "📅"
           },
           {
@@ -78,7 +78,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
             Unleashing Potential
           </h2>
           <p className="text-slate-300 text-lg">
-            Women's Day 2026 at our college is not just an event; it's a movement to recognize 
+            Women's Day 2026 at our university is not just an event; it's a movement to recognize 
             the untapped potential within our student community. Through these 9 diverse 
             competitions, we aim to provide a platform for expression, innovation, and unity.
           </p>

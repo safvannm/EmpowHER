@@ -6,8 +6,8 @@ const DatesSchedule: React.FC = () => {
   const timeline = [
     { date: "Feb 22, 2026", label: "Registration Opens", status: "Active" },
     { date: "Feb 26, 2026", label: "Registration Closes", status: "Upcoming" },
-    { date: "Mar 08, 2026", label: "Main Event Day", status: "D-Day" },
-    { date: "Mar 09, 2026", label: "Awards Ceremony", status: "Upcoming" },
+    { date: "Mar 05, 2026 to Mar 08, 2026", label: "Competitions", status: "Upcoming" },
+    { date: "Mar 09, 2026", label: "Main Event Day", status: "Upcoming" },
   ];
 
   return (

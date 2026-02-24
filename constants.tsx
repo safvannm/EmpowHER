@@ -53,8 +53,8 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     ]
   },
   {
-    id: 'singing',
-    title: 'Singing Competition (Solo/Group)',
+    id: 'group-singing',
+    title: 'Singing Competition',
     description: 'A tribute to melody. Classical, semi-classical, or light music.',
     icon: '🎵',
     venue: 'Music Department',
@@ -154,7 +154,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
 export const COLLEGE_INFO = {
   name: "Central University of Tamil Nadu",
   eventDate: "March 8, 2026",
-  location: "Abijith Banerjee Block",
+  location: "Abijit Banerjee Block",
   email: "csoffice@cutn.ac.in",
   phone: "+91-99999-55555"
 };

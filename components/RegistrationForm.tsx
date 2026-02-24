@@ -33,7 +33,8 @@ const RegistrationForm: React.FC = () => {
     aiPrompt: ''
   });
 
-  const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
+  const [danceMembers, setDanceMembers] = useState<GroupMember[]>([]);
+  const [singingMembers, setSingingMembers] = useState<GroupMember[]>([]);
   const [aiResponse, setAiResponse] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -57,39 +58,37 @@ const RegistrationForm: React.FC = () => {
     });
   };
 
-  const addMember = () => {
-    if (groupMembers.length < 5) {
-      setGroupMembers([...groupMembers, { name: '', department: '' }]);
+  const addDanceMember = () => {
+    if (danceMembers.length < 5) {
+      setDanceMembers([...danceMembers, { name: '', department: '' }]);
     }
   };
 
-  const removeMember = (index: number) => {
-    setGroupMembers(groupMembers.filter((_, i) => i !== index));
+  const addSingingMember = () => {
+    if (singingMembers.length < 3) {
+      setSingingMembers([...singingMembers, { name: '', department: '' }]);
+    }
   };
 
-  const handleMemberChange = (index: number, field: keyof GroupMember, value: string) => {
-    const updated = [...groupMembers];
+  const removeDanceMember = (index: number) => {
+    setDanceMembers(danceMembers.filter((_, i) => i !== index));
+  };
+
+  const removeSingingMember = (index: number) => {
+    setSingingMembers(singingMembers.filter((_, i) => i !== index));
+  };
+
+  const handleDanceMemberChange = (index: number, field: keyof GroupMember, value: string) => {
+    const updated = [...danceMembers];
     updated[index][field] = value;
-    setGroupMembers(updated);
+    setDanceMembers(updated);
   };
 
-  const handleGetAIIdea = async () => {
-    if (formData.selectedEvents.length === 0) {
-      alert("Please select at least one event first!");
-      return;
-    }
-
-    setIsGenerating(true);
-
-    const ideas = await getCreativeIdea(
-      formData.selectedEvents.join(", "),
-      formData.aiPrompt || "empowerment and innovation"
-    );
-
-    setAiResponse(ideas);
-    setIsGenerating(false);
+  const handleSingingMemberChange = (index: number, field: keyof GroupMember, value: string) => {
+    const updated = [...singingMembers];
+    updated[index][field] = value;
+    setSingingMembers(updated);
   };
-
 
   const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
@@ -115,7 +114,8 @@ const RegistrationForm: React.FC = () => {
 
           // ✅ refined table fields
           selected_events: formData.selectedEvents,
-          group_members: groupMembers,
+          dance_members: danceMembers,
+          singing_members: singingMembers,
         }
       ]);
 
@@ -157,7 +157,6 @@ const RegistrationForm: React.FC = () => {
                 aiPrompt: ''
               });
               setGroupMembers([]);
-              setAiResponse('');
               setIsSubmitted(false);
             }}
             className="px-10 py-4 bg-pink-600 text-white rounded-full font-bold hover:bg-pink-700 transition-all shadow-lg shadow-pink-100"
@@ -170,6 +169,7 @@ const RegistrationForm: React.FC = () => {
   }
 
   const isGroupDanceSelected = formData.selectedEvents.includes('group-dance');
+  const isGroupSingingSelected = formData.selectedEvents.includes('group-singing');
 
   return (
     <div className="max-w-4xl mx-auto grid md:grid-cols-5 gap-8">
@@ -300,37 +300,116 @@ const RegistrationForm: React.FC = () => {
           </div>
 
           {isGroupDanceSelected && (
-            <div className="space-y-4 animate-in slide-in-from-top-4 duration-300 bg-pink-50/50 p-6 rounded-3xl border border-pink-100">
+            <div className="space-y-4 bg-pink-50 p-6 rounded-3xl border border-pink-100">
               <div className="flex justify-between items-center">
-                <h3 className="text-sm font-bold text-pink-700 flex items-center gap-2 uppercase tracking-wider">
-                  👯‍♀️ Group Members
+                <h3 className="text-sm font-bold text-pink-700 uppercase">
+                  💃 Dance Group Members
                 </h3>
                 <span className="text-[10px] font-bold text-pink-400">
                   Max 5 Additional
                 </span>
               </div>
-              
-              <div className="space-y-3">
-                {groupMembers.map((member, index) => (
-                  <div key={index} className="grid grid-cols-2 gap-2 relative bg-white p-3 rounded-xl border border-pink-100 shadow-sm">
-                    <button 
-                      type="button" 
-                      onClick={() => removeMember(index)}
-                      className="absolute -top-2 -right-2 bg-white text-slate-400 hover:text-red-500 w-6 h-6 rounded-full border border-slate-100 flex items-center justify-center shadow-sm"
-                    >
-                      ×
-                    </button>
-                    <input required type="text" value={member.name} onChange={(e) => handleMemberChange(index, 'name', e.target.value)} className="p-2 bg-slate-50 rounded-lg text-xs outline-none border border-transparent focus:border-pink-200" placeholder="Name" />
-                    <input required type="text" value={member.department} onChange={(e) => handleMemberChange(index, 'department', e.target.value)} className="p-2 bg-slate-50 rounded-lg text-xs outline-none border border-transparent focus:border-pink-200" placeholder="Dept" />
-                  </div>
-                ))}
 
-                {groupMembers.length < 5 && (
-                  <button type="button" onClick={addMember} className="w-full py-2 border-2 border-dashed border-pink-200 text-pink-600 rounded-xl font-bold text-xs hover:bg-white transition-colors">
-                    + Add Team Member
+              {danceMembers.map((member, index) => (
+                <div key={index} className="grid grid-cols-2 gap-2 relative bg-white p-3 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => removeDanceMember(index)}
+                    className="absolute -top-2 -right-2 bg-white text-red-500 w-6 h-6 rounded-full"
+                  >
+                    ×
                   </button>
-                )}
+
+                  <input
+                    required
+                    type="text"
+                    value={member.name}
+                    onChange={(e) =>
+                      handleDanceMemberChange(index, 'name', e.target.value)
+                    }
+                    className="p-2 bg-slate-50 rounded-lg text-xs"
+                    placeholder="Name"
+                  />
+
+                  <input
+                    required
+                    type="text"
+                    value={member.department}
+                    onChange={(e) =>
+                      handleDanceMemberChange(index, 'department', e.target.value)
+                    }
+                    className="p-2 bg-slate-50 rounded-lg text-xs"
+                    placeholder="Dept"
+                  />
+                </div>
+              ))}
+
+              {danceMembers.length < 5 && (
+                <button
+                  type="button"
+                  onClick={addDanceMember}
+                  className="w-full py-2 border-2 border-dashed border-pink-200 text-pink-600 rounded-xl text-xs"
+                >
+                  + Add Dance Member
+                </button>
+              )}
+            </div>
+          )}
+
+          {isGroupSingingSelected && (
+            <div className="space-y-4 bg-purple-50 p-6 rounded-3xl border border-purple-100">
+              <div className="flex justify-between items-center">
+                <h3 className="text-sm font-bold text-purple-700 uppercase">
+                  🎵 Singing Group Members
+                </h3>
+                <span className="text-[10px] font-bold text-purple-400">
+                  Max 3 Additional
+                </span>
               </div>
+
+              {singingMembers.map((member, index) => (
+                <div key={index} className="grid grid-cols-2 gap-2 relative bg-white p-3 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => removeSingingMember(index)}
+                    className="absolute -top-2 -right-2 bg-white text-red-500 w-6 h-6 rounded-full"
+                  >
+                    ×
+                  </button>
+
+                  <input
+                    required
+                    type="text"
+                    value={member.name}
+                    onChange={(e) =>
+                      handleSingingMemberChange(index, 'name', e.target.value)
+                    }
+                    className="p-2 bg-slate-50 rounded-lg text-xs"
+                    placeholder="Name"
+                  />
+
+                  <input
+                    required
+                    type="text"
+                    value={member.department}
+                    onChange={(e) =>
+                      handleSingingMemberChange(index, 'department', e.target.value)
+                    }
+                    className="p-2 bg-slate-50 rounded-lg text-xs"
+                    placeholder="Dept"
+                  />
+                </div>
+              ))}
+
+              {singingMembers.length < 3 && (
+                <button
+                  type="button"
+                  onClick={addSingingMember}
+                  className="w-full py-2 border-2 border-dashed border-purple-200 text-purple-600 rounded-xl text-xs"
+                >
+                  + Add Singing Member
+                </button>
+              )}
             </div>
           )}
 

@@ -129,7 +129,7 @@ const FacultyRegistration: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500">Faculty ID</label>
-                <input required type="text" name="facultyId" value={personalDetails.facultyId} onChange={handlePersonalChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 ring-pink-500" placeholder="CUTN-FAC-001" />
+                <input required type="text" name="facultyId" value={personalDetails.facultyId} onChange={handlePersonalChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 ring-pink-500" placeholder="00000T" />
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500">Department</label>
@@ -165,7 +165,7 @@ const FacultyRegistration: React.FC = () => {
                   <div className="flex-grow">
                     <input 
                       type="text" 
-                      placeholder={`Major Achievement or Publication #${index + 1}`} 
+                      placeholder={`Major Achievement #${index + 1}`} 
                       className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none transition-all" 
                       value={achievement} 
                       onChange={(e) => handleAchievementChange(index, e.target.value)} 

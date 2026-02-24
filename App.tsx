@@ -9,6 +9,7 @@ import FacultyRegistration from './components/FacultyRegistration';
 import DatesSchedule from './components/DatesSchedule';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import GeneralGuidelines from './components/GeneralGuidelines'
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTab>(AppTab.ABOUT);
@@ -19,6 +20,8 @@ const App: React.FC = () => {
         return <About onNavigate={setActiveTab} />;
       case AppTab.EVENTS:
         return <EventsList onNavigate={setActiveTab} />;
+      case AppTab.GENERAL_GUIDELINES:
+        return <GeneralGuidelines/>
       case AppTab.REGISTRATION:
         return <RegistrationForm />;
       case AppTab.FACULTY:

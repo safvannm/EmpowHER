@@ -11,13 +11,28 @@ const Footer: React.FC = () => {
           <p className="text-slate-500 text-sm mt-2">{COLLEGE_INFO.name}</p>
         </div>
         
-        <div className="flex gap-6 text-slate-400 text-sm">
-          <a href="#" className="hover:text-pink-600">Event Guidelines</a>
-          <a href="#" className="hover:text-pink-600">Grievance Redressal</a>
-        </div>
-        
-        <p className="text-slate-400 text-xs">
-          Developed By : Safvan, Razi, Pranav, Lahan
+        <p className="text-slate-400 text-xs text-center">
+          <span>Developed By :</span><br />
+
+          <span className="font-semibold text-pink-600">
+            Mohammed Safvan N M
+          </span><br />
+
+          <span className="font-semibold text-pink-600">
+            Mohammed Razi K
+          </span><br />
+
+          <span className="font-semibold text-pink-600">
+            P M Pranav
+          </span><br />
+
+          <span className="font-semibold text-pink-600">
+            Mohammed Lahan
+          </span><br />
+
+          <span className="text-slate-500">
+            (1st Year MSc Department of Computer Science, CUTN)
+          </span>
         </p>
         <p className="text-slate-400 text-xs">
           © 2026 {COLLEGE_INFO.name}. All rights reserved.

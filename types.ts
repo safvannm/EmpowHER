@@ -5,7 +5,8 @@ export enum AppTab {
   REGISTRATION = 'registration',
   FACULTY = 'faculty',
   DATES = 'dates',
-  CONTACT = 'contact'
+  CONTACT = 'contact',
+  GENERAL_GUIDELINES = 'general-guidelines'
 }
 
 export interface CompetitionEvent {
