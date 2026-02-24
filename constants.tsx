@@ -54,7 +54,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
   },
   {
     id: 'group-singing',
-    title: 'Singing Competition',
+    title: 'Singing Competition (Solo/Group)',
     description: 'A tribute to melody. Classical, semi-classical, or light music.',
     icon: '🎵',
     venue: 'Music Department',

@@ -104,20 +104,20 @@ const RegistrationForm: React.FC = () => {
     const { error } = await supabase
       .from("registrations")
       .insert([
-        {
-          full_name: formData.fullName,
-          roll_number: formData.rollNumber,
-          email: formData.email,
-          phone: formData.phoneNumber,
-          department: formData.department,
-          year: formData.year,
+      {
+        full_name: formData.fullName,
+        roll_number: formData.rollNumber,
+        email: formData.email,
+        phone: formData.phoneNumber,
+        department: formData.department,
+        year: formData.year,
 
-          // ✅ refined table fields
-          selected_events: formData.selectedEvents,
-          dance_members: danceMembers,
-          singing_members: singingMembers,
-        }
-      ]);
+        selected_events: formData.selectedEvents,
+
+        group_members: danceMembers,
+        singing_members: singingMembers, // ✅ NEW
+      }
+    ]);
 
     if (error) throw error;
 
@@ -156,7 +156,6 @@ const RegistrationForm: React.FC = () => {
                 phoneNumber: '',
                 aiPrompt: ''
               });
-              setGroupMembers([]);
               setIsSubmitted(false);
             }}
             className="px-10 py-4 bg-pink-600 text-white rounded-full font-bold hover:bg-pink-700 transition-all shadow-lg shadow-pink-100"
@@ -177,7 +176,8 @@ const RegistrationForm: React.FC = () => {
         <div className="space-y-4">
           <h2 className="font-serif text-4xl font-bold leading-tight">Join the <br/><span className="text-pink-600">Celebration</span></h2>
           <p className="text-slate-500">
-            Select your events and fill in your details. Your registration is instantly saved to your device.
+            Select the events you love and fill in your information.<br></br>
+            Secure your spot at EmpowHER 2026 in just a few clicks.
           </p>
         </div>
       </div>
@@ -321,7 +321,6 @@ const RegistrationForm: React.FC = () => {
                   </button>
 
                   <input
-                    required
                     type="text"
                     value={member.name}
                     onChange={(e) =>
@@ -332,7 +331,7 @@ const RegistrationForm: React.FC = () => {
                   />
 
                   <input
-                    required
+                    
                     type="text"
                     value={member.department}
                     onChange={(e) =>
@@ -378,7 +377,7 @@ const RegistrationForm: React.FC = () => {
                   </button>
 
                   <input
-                    required
+                    
                     type="text"
                     value={member.name}
                     onChange={(e) =>
@@ -389,7 +388,7 @@ const RegistrationForm: React.FC = () => {
                   />
 
                   <input
-                    required
+                    
                     type="text"
                     value={member.department}
                     onChange={(e) =>
