@@ -206,6 +206,10 @@ const FacultyRegistration: React.FC = () => {
           </button>
         </form>
       </div>
+          <p className="text-slate-500 text-center">
+            Proof of achievements to be sent to<br></br>
+            <span className="text-pink-600 text-[20px] font-black">icc@cutn.ac.in</span>
+        </p>
     </div>
   );
 };

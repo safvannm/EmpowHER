@@ -12,14 +12,6 @@ const EventsList: React.FC<EventsListProps> = ({ onNavigate }) => {
 
   return (
     <div className="space-y-12">
-      <div>
-        <button
-          onClick={() => onNavigate(AppTab.ABOUT)}
-          className="inline-flex items-center gap-2 text-pink-600 hover:text-pink-700 font-medium"
-        >
-          ← Home
-        </button>
-      </div>
       <div className="text-center">
         <h2 className="font-serif text-4xl font-bold mb-4">Competitions</h2>
         <p className="text-slate-600">Choose your arena and shine.</p>

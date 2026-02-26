@@ -67,7 +67,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
       <section className="bg-slate-900 text-white rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-1/2">
           <img 
-            src="https://picsum.photos/seed/womenempower/800/600" 
+            src="https://img.freepik.com/free-vector/womens-day-background-creative-style_1017-23892.jpg" 
             alt="Women Empowerment" 
             className="rounded-2xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-500"
           />

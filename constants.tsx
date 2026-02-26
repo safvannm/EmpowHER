@@ -155,6 +155,7 @@ export const COLLEGE_INFO = {
   name: "Central University of Tamil Nadu",
   eventDate: "March 8, 2026",
   location: "Abijit Banerjee Block",
-  email: "csoffice@cutn.ac.in",
-  phone: "+91-99999-55555"
+  email: "icc@cutn.ac.in",
+  phone: "94420 63892",
+  mobile: "99524 86602"
 };

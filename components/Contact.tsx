@@ -7,7 +7,7 @@ const Contact: React.FC = () => {
     <div className="max-w-6xl mx-auto space-y-12">
       <div className="text-center">
         <h2 className="font-serif text-4xl font-bold mb-4">Get in Touch</h2>
-        <p className="text-slate-600">Have questions about participation or sponsorship? We're here to help.</p>
+        <p className="text-slate-600">Have questions about participation? We're here to help.</p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-12">
@@ -16,13 +16,6 @@ const Contact: React.FC = () => {
             <h3 className="text-2xl font-bold text-slate-900">Contact Details</h3>
             
             <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-pink-100 rounded-xl text-pink-600">📍</div>
-                <div>
-                  <p className="font-bold text-slate-800">Address</p>
-                  <p className="text-slate-500 text-sm">{COLLEGE_INFO.location}</p>
-                </div>
-              </div>
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-pink-100 rounded-xl text-pink-600">✉️</div>
                 <div>
@@ -35,6 +28,7 @@ const Contact: React.FC = () => {
                 <div>
                   <p className="font-bold text-slate-800">Phone</p>
                   <p className="text-slate-500 text-sm">{COLLEGE_INFO.phone}</p>
+                  <p className="text-slate-500 text-sm">{COLLEGE_INFO.mobile}</p>
                 </div>
               </div>
             </div>
