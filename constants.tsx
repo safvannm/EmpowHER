@@ -153,7 +153,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
 
 export const COLLEGE_INFO = {
   name: "Central University of Tamil Nadu",
-  eventDate: "March 8, 2026",
+  eventDate: "March 10, 2026",
   location: "Abijit Banerjee Block",
   email: "icc@cutn.ac.in",
   phone: "94420 63892",

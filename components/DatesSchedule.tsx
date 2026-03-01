@@ -54,7 +54,7 @@ const DatesSchedule: React.FC = () => {
           </div>
           <div>
             <p className="text-xs text-pink-600 uppercase font-bold mb-1">Time</p>
-            <p className="text-slate-800">08:00 AM - 09:00 PM</p>
+            <p className="text-slate-800">11:00 AM - 04:00 PM</p>
           </div>
           <div>
             <p className="text-xs text-pink-600 uppercase font-bold mb-1">Venue</p>
