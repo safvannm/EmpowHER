@@ -14,7 +14,7 @@ const DatesSchedule: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-16">
       <div className="text-center">
         <h2 className="font-serif text-4xl font-bold mb-4">Event Timeline</h2>
-        <p className="text-slate-600">Mark your calendars for the celebration of the year.</p>
+        <p className="text-slate-600">Mark your calendars for the Women's Day Celebration of the year.</p>
       </div>
 
       <div className="relative">
@@ -54,11 +54,11 @@ const DatesSchedule: React.FC = () => {
           </div>
           <div>
             <p className="text-xs text-pink-600 uppercase font-bold mb-1">Time</p>
-            <p className="text-slate-800">11:00 AM - 04:00 PM</p>
+            <p className="text-slate-800">11:00 AM - 12:00 PM</p>
           </div>
           <div>
             <p className="text-xs text-pink-600 uppercase font-bold mb-1">Venue</p>
-            <p className="text-slate-800">{COLLEGE_INFO.location}</p>
+            <p className="text-slate-800">Venue Will Be Announced Soon</p>
           </div>
         </div>
       </div>

@@ -10,15 +10,31 @@ interface GroupMember {
 }
 
 const departments = [
-  "CSE",
-  "ECE",
-  "Mathematics",
-  "Physics",
-  "Social Work",
-  "Biology",
+  "Biotechnology",
   "Chemistry",
+  "Commerce",
+  "CSE",
+  "Economics",
+  "Education",
   "English",
-  "Economics"
+  "Epidemiology",
+  "Geography",
+  "Geology",
+  "Hindi",
+  "History",
+  "Horticulture",
+  "Law",
+  "Library science",
+  "Mass media",
+  "Material science",
+  "Mathematics",
+  "MBA",
+  "MBA(THM)",
+  "Microbiology",
+  "Physics",
+  "Psychology",
+  "Social work",
+  "Statistics"
 ];
 
 const RegistrationForm: React.FC = () => {
@@ -57,6 +73,8 @@ const RegistrationForm: React.FC = () => {
       return { ...prev, selectedEvents: newSelectedEvents };
     });
   };
+
+  const [otherDepartment, setOtherDepartment] = useState('');
 
   const addDanceMember = () => {
     if (danceMembers.length < 5) {
@@ -109,7 +127,10 @@ const RegistrationForm: React.FC = () => {
         roll_number: formData.rollNumber,
         email: formData.email,
         phone: formData.phoneNumber,
-        department: formData.department,
+        department:
+          formData.department === "Other"
+            ? otherDepartment
+            : formData.department,
         year: formData.year,
 
         selected_events: formData.selectedEvents,
@@ -197,7 +218,7 @@ const RegistrationForm: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">Roll Number</label>
-                <input required type="text" name="rollNumber" value={formData.rollNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="22-CUTN-01" />
+                <input required type="text" name="rollNumber" value={formData.rollNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="P201234" />
               </div>
             </div>
 
@@ -208,7 +229,7 @@ const RegistrationForm: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">Phone</label>
-                <input required pattern="\d{10}" type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="00000 00000" />
+                <input required pattern="\d{10}" type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none" placeholder="90000 00000" />
               </div>
             </div>
 
@@ -229,22 +250,33 @@ const RegistrationForm: React.FC = () => {
                     <option key={dept} value={dept}>
                       {dept === "CSE"
                         ? "Computer Science"
-                        : dept === "ECE"
-                        ? "Electronics"
+                        
                         : dept
                       }
                     </option>
                   ))}
+                  <option value="Other">Other</option>
                 </select>
+                {formData.department === "Other" && (
+                <input
+                  type="text"
+                  required
+                  value={otherDepartment}
+                  onChange={(e) => setOtherDepartment(e.target.value)}
+                  placeholder="Enter your department"
+                  className="w-full mt-2 p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none"
+                />
+              )}
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">Year</label>
                 <select required name="year" value={formData.year} onChange={handleInputChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 ring-pink-500 outline-none">
-                  <option>1st Year</option>
-                  <option>2nd Year</option>
-                  <option>3rd Year</option>
-                  <option>4th Year</option>
-                  <option>PG</option>
+                  <option>UG 1st Year</option>
+                  <option>UG 2nd Year</option>
+                  <option>UG 3rd Year</option>
+                  <option>UG 4th Year</option>
+                  <option>PG 1st Year</option>
+                  <option>PG 2nd Year</option>
                 </select>
               </div>
             </div>

@@ -12,6 +12,36 @@ const FacultyRegistration: React.FC = () => {
     email: ''
   });
 
+  const departments = [
+  "Biotechnology",
+  "Chemistry",
+  "Commerce",
+  "Computer Science",
+  "Economics",
+  "Education",
+  "English",
+  "Epidemiology",
+  "Geography",
+  "Geology",
+  "Hindi",
+  "History",
+  "Horticulture",
+  "Law",
+  "Library Science",
+  "Mass Media",
+  "Material Science",
+  "Mathematics",
+  "MBA",
+  "MBA (THM)",
+  "Microbiology",
+  "Physics",
+  "Psychology",
+  "Social Work",
+  "Statistics"
+];
+
+  const [otherDepartment, setOtherDepartment] = useState('');
+
   const [achievements, setAchievements] = useState(['', '', '']);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -59,7 +89,10 @@ const FacultyRegistration: React.FC = () => {
           {
             full_name: personalDetails.fullName,
             faculty_id: personalDetails.facultyId,
-            department: personalDetails.department,
+            department:
+              personalDetails.department === "Other"
+                ? otherDepartment
+                : personalDetails.department,
             mobile: personalDetails.mobile,
             email: personalDetails.email,
             achievements: filteredAchievements
@@ -133,15 +166,33 @@ const FacultyRegistration: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500">Department</label>
-                <select required name="department" value={personalDetails.department} onChange={handlePersonalChange} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 ring-pink-500">
+                <select
+                  required
+                  name="department"
+                  value={personalDetails.department}
+                  onChange={handlePersonalChange}
+                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 ring-pink-500"
+                >
                   <option value="">Select Department</option>
-                  <option value="Computer Science">Computer Science</option>
-                  <option value="Mathematics">Mathematics</option>
-                  <option value="Physics">Physics</option>
-                  <option value="English">English</option>
-                  <option value="Social Work">Social Work</option>
-                  <option value="Media">Media & Communications</option>
+
+                  {departments.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept}
+                    </option>
+                  ))}
+
+                  <option value="Other">Other</option>
                 </select>
+                {personalDetails.department === "Other" && (
+                  <input
+                    type="text"
+                    required
+                    value={otherDepartment}
+                    onChange={(e) => setOtherDepartment(e.target.value)}
+                    placeholder="Enter your department"
+                    className="w-full mt-2 p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 ring-pink-500"
+                  />
+                )}
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500">Mobile Number</label>
