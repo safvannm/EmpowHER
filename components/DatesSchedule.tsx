@@ -4,10 +4,10 @@ import { COLLEGE_INFO } from '../constants';
 
 const DatesSchedule: React.FC = () => {
   const timeline = [
-    { date: "Feb 22, 2026", label: "Registration Opens", status: "Active" },
-    { date: "Feb 26, 2026", label: "Registration Closes", status: "Upcoming" },
-    { date: "Mar 05, 2026 to Mar 08, 2026", label: "Competitions", status: "Upcoming" },
-    { date: "Mar 09, 2026", label: "Main Event Day", status: "Upcoming" },
+    { date: "Mar 02, 2026", label: "Registration Opens", status: "Active" },
+    { date: "Mar 05, 2026", label: "Registration Closes", status: "Upcoming" },
+    { date: "Mar 05, 2026 to Mar 09, 2026", label: "Competitions", status: "Upcoming" },
+    { date: "Mar 10, 2026 | 11:00 AM", label: "Main Event Day", status: "Upcoming" },
   ];
 
   return (
@@ -26,8 +26,8 @@ const DatesSchedule: React.FC = () => {
               <div className="md:w-1/2 flex justify-center md:justify-end px-4">
                 <div className={`p-6 bg-white rounded-3xl shadow-sm border border-slate-100 w-full max-w-sm hover:border-pink-300 transition-all ${i % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
                   <span className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 inline-block ${
-                    item.status === 'D-Day' ? 'bg-pink-600 text-white' : 
-                    item.status === 'Active' ? 'bg-green-100 text-green-700' : 
+                    item.status === 'Closed' ? 'bg-pink-600 text-white' : 
+                    item.status === 'Active' ? 'bg-green-100 text-green-700' :
                     'bg-slate-100 text-slate-500'
                   }`}>
                     {item.status}
