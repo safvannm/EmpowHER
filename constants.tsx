@@ -7,7 +7,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Cooking without Fire',
     description: 'Showcase your culinary skills without using heat. Healthy, tasty, and creative!',
     icon: '🍳',
-    venue: 'Room No : AB303',
+    venue: 'Room No : AB303, Abhijit Banerjee Block',
     time: '04:15 PM - 05:15 PM',
     date: '09/03/2026',
     rules: [
@@ -23,7 +23,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Art from Waste',
     description: 'Turn everyday trash into masterpieces. Creativity meets sustainability.',
     icon: '🎨',
-    venue: 'Room No : AB304',
+    venue: 'Room No : AB304, Abhijit Banerjee Block',
     time: '04:15 PM - 05:15 PM',
     date: '06/03/2026',
     rules: [
@@ -74,8 +74,8 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Essay Writing Competition (English)',
     description: 'Pen down your thoughts on the evolving role of women in 2026.',
     icon: '✍️',
-    venue: 'Room No : AB304',
-    time: '04:10 PM - 05:10 PM',
+    venue: 'Room No : AB304, Abhijit Banerjee Block',
+    time: '04:15 PM - 05:15 PM',
     date: '05/03/2026',
     rules: [
       'Topic :	Will be announced at the venue',
@@ -106,7 +106,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Jewellery Making',
     description: 'Design and create ornaments using beads, clay, or thread.',
     icon: '📿',
-    venue: 'Room No : AB303',
+    venue: 'Room No : AB303, Abhijit Banerjee Block',
     time: '04:15 PM - 05:15 PM',
     date: '06/03/2026',
     rules: [
@@ -140,7 +140,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Vegetable Carving',
     description: 'Precision and art using the harvest of the earth.',
     icon: '🥕',
-    venue: 'Room No : AB304',
+    venue: 'Room No : AB304, Abhijit Banerjee Block',
     time: '04:15 PM - 05:15 PM',
     date: '06/03/2026',
     rules: [

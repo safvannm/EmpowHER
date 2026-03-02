@@ -45,7 +45,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
             icon: "🏆"
           },
           {
-            title: "March 8, 2026",
+            title: "March 10, 2026",
             desc: "A full day of celebration, skills and recognition.",
             icon: "📅"
           },
