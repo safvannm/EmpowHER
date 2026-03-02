@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { AppTab } from '../types';
 import logo from "../logo.png";
+import logo2 from "../logo2.png";
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -42,9 +43,11 @@ const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
           onClick={() => onTabChange(AppTab.ABOUT)}
           className="flex items-center gap-2 focus:outline-none"
         >
-          <div className="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
-            W
-          </div>
+        <img
+        src={logo2}
+        alt="University Logo"
+        className="h-8 md:h-8 w-auto object-contain"
+      />
           <span className="font-serif text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-purple-700">
             EmpowHER 2026
           </span>
