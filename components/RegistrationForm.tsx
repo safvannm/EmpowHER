@@ -277,6 +277,7 @@ const RegistrationForm: React.FC = () => {
                   <option>UG 4th Year</option>
                   <option>PG 1st Year</option>
                   <option>PG 2nd Year</option>
+                  <option>PHD</option>
                 </select>
               </div>
             </div>
