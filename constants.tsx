@@ -122,7 +122,7 @@ export const EVENTS_DATA: CompetitionEvent[] = [
     title: 'Dance (Solo/Group)',
     description: 'Unity in motion. Powerful group performances celebrating womanhood.',
     icon: '👯‍♀️',
-    venue: 'Venue Will Be Announced Soon',
+    venue: 'Conference Hall,Room No: RT127',
     time: '04:15 PM - 05:15 PM',
     date: '09/03/2026',
     rules: [
