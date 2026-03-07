@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { EVENTS_DATA } from '../constants';
+import { EVENTS_DATA, EVENTS_DATA_LIVE } from '../constants';
 import { getCreativeIdea } from '../services/geminiService';
 import { supabase } from "../services/supabase";
 
@@ -295,7 +295,7 @@ const RegistrationForm: React.FC = () => {
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
-              {EVENTS_DATA.map(event => {
+              {EVENTS_DATA_LIVE.map(event => {
                 const isSelected = formData.selectedEvents.includes(event.id);
                 return (
                   <label 

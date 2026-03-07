@@ -153,6 +153,58 @@ export const EVENTS_DATA: CompetitionEvent[] = [
   }
 ];
 
+export const EVENTS_DATA_LIVE: CompetitionEvent[] = [
+  {
+    id: 'cooking',
+    title: 'Cooking without Fire',
+    description: 'Showcase your culinary skills without using heat. Healthy, tasty, and creative!',
+    icon: '🍳',
+    venue: 'Room No : AB303, Abhijit Banerjee Block',
+    time: '04:15 PM - 05:15 PM',
+    date: '09/03/2026',
+    rules: [
+      'Team Size: Max 2 members',
+      'Time limit: 45 Minutes.',
+      'Use of fire, induction stove, or electric heating devices is strictly prohibited.',
+      'Participants must bring ingredients and utensils.','Hygienic preparation mandatory.',
+      'Participants must bring their own cutlery and presentation plates.'
+    ]
+  },
+  {
+    id: 'rangoli',
+    title: 'Rangoli Competition',
+    description: 'Colors of tradition. Traditional patterns with a modern message.',
+    icon: '✨',
+    venue: 'Ground Floor, Abhijt Banerjee Block',
+    time: '04:15 PM - 05:15 PM',
+    date: '09/03/2026',
+    rules: [
+      'Team Size	: Max 2 members',
+      'Time Limit : 60 minutes',
+      'Only organic or coloured powders allowed.',
+      'Pre-drawn outlines are not permitted.'
+    ]
+  },
+  {
+    id: 'group-dance',
+    title: 'Dance (Solo/Group)',
+    description: 'Unity in motion. Powerful group performances celebrating womanhood.',
+    icon: '👯‍♀️',
+    venue: 'Conference Hall,Room No: RT127',
+    time: '04:15 PM - 05:15 PM',
+    date: '09/03/2026',
+    rules: [
+      'Solo Participants : ignore add members part while registering',
+      'Team Size	: Solo or group (max. 6 members)',
+      'Time Limit :	Maximum of 5 Minutes',
+      'Any classical, folk, western, or fusion form permitted.',
+      'Props allowed but must be arranged personally.',
+      'Costumes should be decent and culturally appropriate.'
+
+    ]
+  },
+];
+
 export const COLLEGE_INFO = {
   name: "Central University of Tamil Nadu",
   eventDate: "March 10, 2026",
